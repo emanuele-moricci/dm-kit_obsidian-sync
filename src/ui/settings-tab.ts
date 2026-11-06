@@ -17,6 +17,7 @@ import { buildTree } from "../sync/tree";
 import type { TreeNode, VaultPort } from "../sync/types";
 import { formatBytes } from "./format";
 import { renderTree } from "./tree-view";
+import { renderWelcomeCard } from "./welcome-card";
 
 export interface SettingsHost extends FlowHost {
 	vault: VaultPort;
@@ -57,24 +58,9 @@ export class DmKitSettingTab extends PluginSettingTab {
 			this.renderConnected(parent, this.data.connection.name);
 			return;
 		}
-		let pasted = "";
-		new Setting(parent)
-			.setName(STRINGS.settings.connectionName)
-			.setDesc(STRINGS.settings.connectionDesc)
-			.addText((text) => {
-				text.inputEl.type = "password";
-				text.inputEl.autocomplete = "off";
-				text.setPlaceholder(STRINGS.settings.connectionPlaceholder);
-				text.onChange((value) => {
-					pasted = value;
-				});
-			})
-			.addButton((button) =>
-				button
-					.setButtonText(STRINGS.settings.connect)
-					.setCta()
-					.onClick(() => fire(this.connectWithSpinner(button, pasted))),
-			);
+		renderWelcomeCard(parent, {
+			connect: (raw, button) => fire(this.connectWithSpinner(button, raw)),
+		});
 	}
 
 	private renderConnected(parent: HTMLElement, name: string | undefined) {

@@ -1,5 +1,6 @@
 import { Notice, Plugin } from "obsidian";
 import { createVaultPort } from "./adapters";
+import { fire } from "./fire";
 import { createClient, startReview } from "./flow";
 import {
 	defaultData,
@@ -11,6 +12,12 @@ import { STRINGS } from "./strings";
 import { DmKitSettingTab } from "./ui/settings-tab";
 import { type StatusBarMode, statusBarText } from "./ui/status-bar";
 import { StatusModal } from "./ui/status-modal";
+import {
+	ribbonAction,
+	ribbonLabel,
+	shouldShowWelcomeNotice,
+} from "./ui/welcome";
+import { showWelcomeNotice } from "./ui/welcome-notice";
 
 const STATUS_REFRESH_MS = 60_000;
 
@@ -18,6 +25,7 @@ export default class DmKitSyncPlugin extends Plugin {
 	data: PluginData = defaultData();
 	private busy = false;
 	private statusBar: HTMLElement | null = null;
+	private ribbon: HTMLElement | null = null;
 
 	async onload() {
 		this.data = normalizeData(await this.loadData());
@@ -37,8 +45,16 @@ export default class DmKitSyncPlugin extends Plugin {
 		this.registerInterval(
 			window.setInterval(() => this.refreshStatusBar(), STATUS_REFRESH_MS),
 		);
-		this.addRibbonIcon("cloud-upload", STRINGS.ribbonTitle, () =>
-			this.review(),
+		this.ribbon = this.addRibbonIcon(
+			"cloud-upload",
+			ribbonLabel(this.data),
+			() => {
+				if (ribbonAction(this.data) === "settings") {
+					this.openSettings();
+					return;
+				}
+				this.review();
+			},
 		);
 		this.addCommand({
 			id: "review-and-sync",
@@ -62,6 +78,16 @@ export default class DmKitSyncPlugin extends Plugin {
 				},
 			}),
 		);
+		this.app.workspace.onLayoutReady(() => fire(this.welcomeOnce()));
+	}
+
+	private async welcomeOnce() {
+		if (!shouldShowWelcomeNotice(this.data)) {
+			return;
+		}
+		this.data.welcomeShown = true;
+		await this.persist();
+		showWelcomeNotice(() => this.openSettings());
 	}
 
 	private host() {
@@ -122,6 +148,7 @@ export default class DmKitSyncPlugin extends Plugin {
 	}
 
 	private refreshStatusBar() {
+		this.ribbon?.setAttr("aria-label", ribbonLabel(this.data));
 		if (!this.statusBar) {
 			return;
 		}

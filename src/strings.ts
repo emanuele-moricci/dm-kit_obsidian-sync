@@ -4,11 +4,31 @@ export const STRINGS = {
 	commandStatus: "Show sync status",
 	ribbonTitle: "DM Kit: review & sync",
 
+	welcome: {
+		title: "🐉 Your vault wants to join the party",
+		benefit:
+			"Run the table from your notes: link them to NPCs, statblocks and initiative.",
+		trust:
+			"One-way and manual. Only the notes you choose are sent to your DM Kit account.",
+		stepAccountTitle: "Create a free DM Kit account",
+		stepAccountButton: "Create a free account",
+		stepStringTitle: "Get your connection string",
+		stepStringHint: "Opens DM Kit on Sync with an App. Copy the string there.",
+		stepStringButton: "Get your connection string",
+		stepPasteTitle: "Paste it here",
+		statblockLink: "No account yet? Try the free statblock maker",
+		aboutLink: "What is DM Kit?",
+		noticeText:
+			"🐉 DM Kit Sync is installed. Connect DM Kit in 2 min to link your notes to NPCs, statblocks and initiative.",
+		noticeOpen: "Open settings",
+		ribbonDisconnected: "DM Kit: connect your vault",
+	},
+
 	settings: {
 		heading: "DM Kit Sync",
 		connectionName: "Connection",
 		connectionDesc:
-			"Create a connection string in DM Kit, under Notes → Connections, and paste it here.",
+			"Create a connection string in DM Kit, under Notes Memory → Add notes → Sync with an App, and paste it here.",
 		connectionPlaceholder: "dmk1.…",
 		connect: "Connect",
 		connecting: "Connecting…",

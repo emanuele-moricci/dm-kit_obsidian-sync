@@ -20,6 +20,7 @@ export interface PluginData {
 	selection: SelectionRules;
 	expanded: string[];
 	lastSync: LastSync | null;
+	welcomeShown: boolean;
 }
 
 export function defaultData(): PluginData {
@@ -28,6 +29,7 @@ export function defaultData(): PluginData {
 		selection: emptySelection(),
 		expanded: [],
 		lastSync: null,
+		welcomeShown: false,
 	};
 }
 
@@ -86,5 +88,6 @@ export function normalizeData(raw: unknown): PluginData {
 				typeof lastSync.errorCode === "string" ? lastSync.errorCode : undefined,
 		};
 	}
+	base.welcomeShown = raw.welcomeShown === true || base.connection !== null;
 	return base;
 }
