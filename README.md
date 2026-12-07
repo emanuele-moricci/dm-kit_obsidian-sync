@@ -8,6 +8,10 @@ Run the table from your notes. DM Kit Sync sends the notes you choose from your 
 - Ask your notes: an optional feature that answers only from what you wrote and points to the source note.
 - Your vault stays yours: sync is one-way (Obsidian to DM Kit), manual, and only the notes you choose leave it.
 
+## Talk to the dev
+
+I'm Ema, I build DM Kit Sync on my own, and I run a weekly game too. I'd love to hear how you run yours: how your vault is organised, what you open at the table, and what you'd change in the plugin. Say hi in [Discussions](https://github.com/emanuele-moricci/dm-kit_obsidian-sync/discussions), even if you never connect.
+
 ## How to link
 
 1. Create a free [DM Kit account](https://app.dm-kit.com/auth?utm_source=obsidian&utm_medium=plugin&utm_campaign=onboarding&utm_content=readme_create_account&redirectTo=%2Fnotes-memory-v1%3Fsync%3Dobsidian). It takes about a minute. Want to look around first? Try the [free statblock maker](https://app.dm-kit.com/auth?guest=statblockcreator&utm_source=obsidian&utm_medium=plugin&utm_campaign=onboarding&utm_content=readme_statblock_maker), no sign-up needed.
@@ -70,7 +74,9 @@ Copy the build output into `<vault>/.obsidian/plugins/dm-kit-sync/` (or symlink 
 
 ## Support
 
-Questions and bug reports: [open an issue](https://github.com/emanuele-moricci/dm-kit_obsidian-sync/issues) or visit [dm-kit.com](https://dm-kit.com).
+- Questions, ideas and how you use the plugin: [Discussions](https://github.com/emanuele-moricci/dm-kit_obsidian-sync/discussions).
+- Bug reports: [open an issue](https://github.com/emanuele-moricci/dm-kit_obsidian-sync/issues).
+- Everything else: [dm-kit.com](https://dm-kit.com).
 
 ## License
 

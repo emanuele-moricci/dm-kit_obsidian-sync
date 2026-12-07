@@ -1,7 +1,7 @@
 {
   "id": "dm-kit-sync",
   "name": "DM Kit Sync",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "minAppVersion": "1.11.4",
   "description": "Send the notes you choose to DM Kit and run the table from them: link them to NPCs, statblocks and initiative.",
   "author": "DM Kit",
